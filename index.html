@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>До Нового года осталось...</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -23,7 +19,6 @@
             text-align: center;
         }
 
-        /* Снежинки */
         .snowflake {
             position: fixed;
             top: -10px;
@@ -34,17 +29,73 @@
             animation: fall linear infinite;
             opacity: 0.8;
         }
-
         @keyframes fall {
-            to {
-                transform: translateY(105vh) rotate(360deg);
-            }
+            to { transform: translateY(105vh) rotate(360deg); }
         }
 
         .container {
             position: relative;
             z-index: 1;
             padding: 2rem;
+        }
+
+        /* ===== CSS-колпак ===== */
+        .hat-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: -1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .css-hat {
+            position: relative;
+            width: clamp(90px, 18vw, 150px);
+            height: clamp(70px, 14vw, 115px);
+            animation: hatSway 3s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+
+        .hat-body {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 75%;
+            background: linear-gradient(135deg, #e63946, #b71c1c);
+            border-radius: 50% 50% 20% 20% / 80% 80% 20% 20%;
+            box-shadow: 0 0 25px rgba(230, 57, 70, 0.6);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+
+        .hat-brim {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 18%;
+            background: #fff;
+            border-radius: 50px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+        }
+
+        .hat-pompom {
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22%;
+            aspect-ratio: 1;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes hatSway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
         }
 
         h1 {
@@ -54,16 +105,14 @@
             letter-spacing: 2px;
             font-weight: 600;
         }
-
-        h1 span {
-            color: #ffd700;
-        }
+        h1 span { color: #ffd700; }
 
         .countdown {
             display: flex;
             gap: clamp(0.5rem, 2vw, 1.5rem);
             justify-content: center;
             flex-wrap: wrap;
+            align-items: stretch;
         }
 
         .time-box {
@@ -76,10 +125,7 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s;
         }
-
-        .time-box:hover {
-            transform: translateY(-4px);
-        }
+        .time-box:hover { transform: translateY(-4px); }
 
         .number {
             font-size: clamp(2rem, 6vw, 3.5rem);
@@ -87,6 +133,14 @@
             color: #ffd700;
             text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
             line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .time-box.ms { min-width: clamp(100px, 18vw, 160px); }
+        .time-box.ms .number {
+            font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+            color: #ffe066;
+            text-shadow: 0 0 15px rgba(255, 224, 102, 0.6);
         }
 
         .label {
@@ -105,7 +159,6 @@
             animation: pulse 2s ease-in-out infinite;
             display: none;
         }
-
         @keyframes pulse {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.05); }
@@ -120,6 +173,15 @@
 </head>
 <body>
     <div class="container">
+        <!-- CSS-колпак -->
+        <div class="hat-wrapper">
+            <div class="css-hat">
+                <div class="hat-body"></div>
+                <div class="hat-pompom"></div>
+                <div class="hat-brim"></div>
+            </div>
+        </div>
+
         <h1>До <span>Нового года</span> осталось</h1>
 
         <div class="countdown" id="countdown">
@@ -139,6 +201,10 @@
                 <div class="number" id="seconds">00</div>
                 <div class="label">секунд</div>
             </div>
+            <div class="time-box ms">
+                <div class="number" id="milliseconds">000</div>
+                <div class="label">миллисекунд</div>
+            </div>
         </div>
 
         <div class="new-year-message" id="newYearMessage">🎄 С Новым годом! 🎄</div>
@@ -147,17 +213,12 @@
     </div>
 
     <script>
-        // Определяем следующий Новый год
         function getNextNewYear() {
             const now = new Date();
             const year = now.getFullYear();
             let newYear = new Date(year + 1, 0, 1, 0, 0, 0, 0);
-
-            // Если сейчас ещё не наступил Новый год текущего года (например, 31 декабря)
             const currentNewYear = new Date(year, 0, 1, 0, 0, 0, 0);
-            if (now < currentNewYear) {
-                newYear = currentNewYear;
-            }
+            if (now < currentNewYear) newYear = currentNewYear;
             return newYear;
         }
 
@@ -168,7 +229,6 @@
             let diff = targetDate - now;
 
             if (diff <= 0) {
-                // Новый год наступил — показываем поздравление и переключаемся на следующий
                 document.getElementById('newYearMessage').style.display = 'block';
                 targetDate = getNextNewYear();
                 diff = targetDate - now;
@@ -180,21 +240,21 @@
             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
             const minutes = Math.floor((diff / (1000 * 60)) % 60);
             const seconds = Math.floor((diff / 1000) % 60);
+            const milliseconds = Math.floor(diff % 1000);
 
             document.getElementById('days').textContent = String(days).padStart(2, '0');
             document.getElementById('hours').textContent = String(hours).padStart(2, '0');
             document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            document.getElementById('milliseconds').textContent = String(milliseconds).padStart(3, '0');
         }
 
         updateCountdown();
-        setInterval(updateCountdown, 1000);
+        setInterval(updateCountdown, 50);
 
-        // Создаём снежинки
         function createSnowflakes() {
             const symbols = ['❄', '❅', '❆', '✻', '✼', '❋'];
             const count = 40;
-
             for (let i = 0; i < count; i++) {
                 const snowflake = document.createElement('div');
                 snowflake.classList.add('snowflake');
@@ -207,7 +267,6 @@
                 document.body.appendChild(snowflake);
             }
         }
-
         createSnowflakes();
     </script>
 </body>
