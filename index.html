@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>До Нового года осталось...</title>
+
+    <!-- Open Graph для превью в лентах / мессенджерах -->
+    <meta property="og:title" content="До Нового года осталось...">
+    <meta property="og:description" content="Новогодний обратный отсчёт с точностью до миллисекунд 🎄">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kmsko.github.io/new-year/">
+    <meta property="og:image" content="https://kmsko.github.io/new-year/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="До Нового года осталось...">
+    <meta name="twitter:description" content="Новогодний обратный отсчёт с точностью до миллисекунд 🎄">
+    <meta name="twitter:image" content="https://kmsko.github.io/new-year/preview.png">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -19,98 +35,7 @@
             text-align: center;
         }
 
-        /* ===== ЛОГОТИП ПО ЦЕНТРУ ===== */
-        .logo-wrapper {
-            position: fixed;
-            top: 95px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 15;
-            animation: logoFadeIn 1.5s ease forwards;
-        }
-
-        .logo {
-            width: 222px;
-            height: 55px;
-            object-fit: contain;
-            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
-            transition: transform 0.4s ease;
-            animation: logoBreath 4s ease-in-out infinite;
-        }
-
-        .logo:hover { transform: scale(1.06); }
-
-        @keyframes logoFadeIn {
-            from { opacity: 0; transform: translate(-50%, -20px); }
-            to   { opacity: 1; transform: translate(-50%, 0); }
-        }
-
-        @keyframes logoBreath {
-            0%, 100% { transform: scale(1); }
-            50%      { transform: scale(1.03); }
-        }
-
-        /* ===== ГИРЛЯНДА СВЕРХУ ===== */
-        .garland {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 90px;
-            z-index: 10;
-            pointer-events: none;
-            display: flex;
-            justify-content: space-around;
-            align-items: flex-start;
-        }
-
-        .bulb {
-            width: 16px;
-            height: 22px;
-            border-radius: 50% 50% 40% 40%;
-            position: relative;
-            animation: bulbGlow 2s ease-in-out infinite;
-            box-shadow: 0 0 15px currentColor;
-        }
-
-        .bulb::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            left: 50%;
-            width: 2px;
-            height: 100px;
-            background: rgba(255, 255, 255, 0.15);
-            transform: translateX(-50%);
-        }
-
-        .bulb:nth-child(1)  { animation-delay: 0s;    margin-top: 10px; }
-        .bulb:nth-child(2)  { animation-delay: 0.3s;  margin-top: 45px; }
-        .bulb:nth-child(3)  { animation-delay: 0.6s;  margin-top: 15px; }
-        .bulb:nth-child(4)  { animation-delay: 0.9s;  margin-top: 60px; }
-        .bulb:nth-child(5)  { animation-delay: 1.2s;  margin-top: 25px; }
-        .bulb:nth-child(6)  { animation-delay: 1.5s;  margin-top: 70px; }
-        .bulb:nth-child(7)  { animation-delay: 1.8s;  margin-top: 5px; }
-        .bulb:nth-child(8)  { animation-delay: 2.1s;  margin-top: 50px; }
-        .bulb:nth-child(9)  { animation-delay: 0.4s;  margin-top: 30px; }
-        .bulb:nth-child(10) { animation-delay: 0.7s;  margin-top: 65px; }
-        .bulb:nth-child(11) { animation-delay: 1.0s;  margin-top: 20px; }
-        .bulb:nth-child(12) { animation-delay: 1.3s;  margin-top: 55px; }
-        .bulb:nth-child(13) { animation-delay: 1.6s;  margin-top: 12px; }
-        .bulb:nth-child(14) { animation-delay: 1.9s;  margin-top: 40px; }
-        .bulb:nth-child(15) { animation-delay: 2.2s;  margin-top: 75px; }
-
-        .bulb.red    { color: #ff4d4d; background: #ff4d4d; }
-        .bulb.yellow { color: #ffd700; background: #ffd700; }
-        .bulb.green  { color: #4dff4d; background: #4dff4d; }
-        .bulb.blue   { color: #4db8ff; background: #4db8ff; }
-
-        @keyframes bulbGlow {
-            0%, 100% { opacity: 0.45; filter: brightness(0.7); }
-            50% { opacity: 1; filter: brightness(1.4); }
-        }
-
-        /* ===== СНЕЖИНКИ ===== */
+        /* ===== Снежинки ===== */
         .snowflake {
             position: fixed;
             top: -10px;
@@ -120,36 +45,99 @@
             pointer-events: none;
             animation: fall linear infinite;
             opacity: 0.8;
+            z-index: 1;
         }
         @keyframes fall {
             to { transform: translateY(105vh) rotate(360deg); }
         }
 
-        .container {
-            position: relative;
+        /* ===== Гирлянда ===== */
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
             z-index: 1;
-            padding: 2rem;
-            margin-top: 160px;
-            margin-bottom: 120px;
+            pointer-events: none;
+        }
+        .bulb {
+            position: absolute;
+            top: 0;
+            width: 14px;
+            height: 28px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: glow 2.5s ease-in-out infinite;
+        }
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.5px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.25);
+        }
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); box-shadow: 0 0 10px currentColor; }
+            50% { filter: brightness(1.6); box-shadow: 0 0 22px currentColor, 0 0 40px currentColor; }
         }
 
-        /* ===== CSS-КОЛПАК ===== */
+        /* ===== Сугроб ===== */
+        .snowdrift {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 16vh;
+            background: linear-gradient(to bottom, #f4f6fb 0%, #e6eaf5 60%, #d8deee 100%);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: 2;
+            pointer-events: none;
+            box-shadow: 0 -8px 30px rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== Контейнер ===== */
+        .container {
+            position: relative;
+            z-index: 5; /* выше ёлки и сугроба */
+            padding: 2rem 1.5rem 3.5rem;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* Логотип (если нужно — замените текст/добавьте img) */
+        .logo {
+            margin-bottom: 1.2rem;
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            letter-spacing: 4px;
+            font-weight: 300;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+        .logo strong {
+            display: block;
+            font-size: clamp(1.8rem, 4.5vw, 3rem);
+            letter-spacing: 6px;
+            font-weight: 600;
+        }
+
+        /* ===== CSS-колпак ===== */
         .hat-wrapper {
             display: flex;
             justify-content: center;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.5rem;
             position: relative;
-            z-index: 2;
+            z-index: 6;
         }
-
         .css-hat {
             position: relative;
             width: clamp(80px, 15vw, 130px);
-            height: clamp(62px, 12vw, 100px);
+            height: clamp(64px, 12vw, 100px);
             animation: hatSway 3s ease-in-out infinite;
             transform-origin: center bottom;
         }
-
         .hat-body {
             position: absolute;
             bottom: 8px;
@@ -158,11 +146,9 @@
             width: 70%;
             height: 75%;
             background: linear-gradient(135deg, #e63946, #b71c1c);
-            border-radius: 50% 50% 20% 20% / 80% 80% 20% 20%;
             box-shadow: 0 0 25px rgba(230, 57, 70, 0.6);
             clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
         }
-
         .hat-brim {
             position: absolute;
             bottom: 0;
@@ -174,7 +160,6 @@
             border-radius: 50px;
             box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
         }
-
         .hat-pompom {
             position: absolute;
             top: -4px;
@@ -186,264 +171,197 @@
             border-radius: 50%;
             box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
         }
-
         @keyframes hatSway {
             0%, 100% { transform: rotate(-5deg); }
             50% { transform: rotate(5deg); }
         }
 
         h1 {
-            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-size: clamp(1.4rem, 3.8vw, 2.4rem);
             margin-bottom: 2rem;
             text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
             letter-spacing: 2px;
             font-weight: 600;
-            animation: titleGlow 3s ease-in-out infinite;
         }
         h1 span { color: #ffd700; }
 
-        @keyframes titleGlow {
-            0%, 100% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
-            50% { text-shadow: 0 0 35px rgba(255, 215, 0, 0.95); }
-        }
-
+        /* ===== Счётчик ===== */
         .countdown {
             display: flex;
-            gap: clamp(0.5rem, 2vw, 1.5rem);
+            gap: clamp(0.5rem, 1.8vw, 1.4rem);
             justify-content: center;
             flex-wrap: wrap;
             align-items: stretch;
+            position: relative;
+            z-index: 10; /* гарантированно поверх ёлки */
         }
 
         .time-box {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 16px;
-            padding: clamp(1rem, 3vw, 2rem) clamp(0.8rem, 2.5vw, 1.8rem);
-            min-width: clamp(80px, 15vw, 130px);
+            padding: clamp(0.9rem, 2.5vw, 1.8rem) clamp(0.7rem, 2vw, 1.6rem);
+            min-width: clamp(76px, 14vw, 125px);
             backdrop-filter: blur(10px);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s;
-            perspective: 400px;
         }
         .time-box:hover { transform: translateY(-4px); }
 
-        /* ===== FLIP-АНИМАЦИЯ ===== */
         .number {
-            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-size: clamp(1.9rem, 5.5vw, 3.4rem);
             font-weight: 700;
             color: #ffd700;
             text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
             line-height: 1;
             font-variant-numeric: tabular-nums;
-            display: inline-block;
-            transform-style: preserve-3d;
         }
 
-        .number.flip { animation: flip 0.35s ease-in-out; }
-
-        @keyframes flip {
-            0%   { transform: rotateX(0deg); }
-            50%  { transform: rotateX(90deg); opacity: 0.6; }
-            100% { transform: rotateX(0deg); opacity: 1; }
-        }
-
-        .time-box.ms { min-width: clamp(100px, 18vw, 160px); }
+        .time-box.ms { min-width: clamp(96px, 17vw, 155px); }
         .time-box.ms .number {
-            font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+            font-size: clamp(1.5rem, 4.2vw, 2.5rem);
             color: #ffe066;
             text-shadow: 0 0 15px rgba(255, 224, 102, 0.6);
         }
 
         .label {
-            font-size: clamp(0.7rem, 1.5vw, 1rem);
-            margin-top: 0.6rem;
+            font-size: clamp(0.68rem, 1.4vw, 0.95rem);
+            margin-top: 0.55rem;
             text-transform: uppercase;
             letter-spacing: 2px;
             opacity: 0.85;
         }
 
         .new-year-message {
-            margin-top: 2.5rem;
+            margin-top: 2.2rem;
             font-size: clamp(1.2rem, 3vw, 2rem);
             color: #ffd700;
             text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
             animation: pulse 2s ease-in-out infinite;
             display: none;
         }
-        .new-year-message.visible { display: block; }
-
         @keyframes pulse {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.05); }
         }
 
-        .footer {
-            margin-top: 2.5rem;
-            font-size: 0.9rem;
-            opacity: 0.5;
-        }
-
-        /* ===== ЁЛКА И СУГРОБ ===== */
-        .bottom-scene {
+        /* ===== Ёлка (отдельно, НЕ перекрывает счётчик) ===== */
+        .tree-wrap {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 140px;
-            z-index: 5;
-            pointer-events: none;
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-        }
-
-        .snowdrift {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 10px;
-            background: linear-gradient(to top, #ffffff, rgba(255,255,255,0.7));
-            border-radius: 50% 50% 0 0 / 40px 40px 0 0;
-            box-shadow: 0 -5px 25px rgba(255, 255, 255, 0.4);
-            transition: height 1s ease-out;
-        }
-
-        .tree {
-            position: relative;
-            z-index: 2;
-            width: clamp(70px, 12vw, 110px);
-            height: clamp(110px, 20vw, 170px);
-            margin-bottom: 8px;
-            animation: treeSway 4s ease-in-out infinite;
-            transform-origin: center bottom;
-        }
-
-        @keyframes treeSway {
-            0%, 100% { transform: rotate(-1.5deg); }
-            50% { transform: rotate(1.5deg); }
-        }
-
-        .tree-layer {
-            position: absolute;
+            bottom: 4vh;
             left: 50%;
             transform: translateX(-50%);
-            width: 100%;
-            height: 33%;
-            background: linear-gradient(135deg, #1b8a3a, #0d5c24);
-            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-            box-shadow: 0 0 15px rgba(27, 138, 58, 0.6);
+            z-index: 3; /* ниже .container (z-index: 5) */
+            pointer-events: none;
         }
-
-        .tree-layer.top    { bottom: 66%; width: 55%; height: 30%; }
-        .tree-layer.middle { bottom: 38%; width: 80%; height: 32%; }
-        .tree-layer.bottom { bottom: 10%; width: 100%; height: 32%; }
-
+        .tree {
+            position: relative;
+            width: clamp(64px, 11vw, 120px);
+            height: clamp(100px, 18vw, 190px);
+            animation: treeSway 4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        /* Ствол */
         .tree-trunk {
             position: absolute;
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 14%;
-            height: 15%;
+            width: 16%;
+            height: 18%;
             background: #6b4226;
-            border-radius: 0 0 4px 4px;
+            border-radius: 3px;
         }
-
-        .tree-star {
+        /* Ярусы ёлки */
+        .tree-layer {
             position: absolute;
-            top: -10%;
             left: 50%;
             transform: translateX(-50%);
+            background: linear-gradient(160deg, #2e9e4f, #1c6b34);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+        }
+        .tree-layer.l1 { bottom: 12%; width: 100%; height: 42%; }
+        .tree-layer.l2 { bottom: 34%; width: 78%; height: 38%; }
+        .tree-layer.l3 { bottom: 56%; width: 56%; height: 34%; }
+        /* Звезда */
+        .tree-star {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(14px, 2.6vw, 24px);
             color: #ffd700;
-            font-size: clamp(14px, 2.5vw, 22px);
-            text-shadow: 0 0 12px #ffd700;
+            text-shadow: 0 0 14px rgba(255, 215, 0, 0.9);
             animation: starTwinkle 1.8s ease-in-out infinite;
         }
-
         @keyframes starTwinkle {
-            0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
-            50% { opacity: 1; transform: translateX(-50%) scale(1.25); }
+            0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.65; transform: translateX(-50%) scale(0.88); }
+        }
+        @keyframes treeSway {
+            0%, 100% { transform: rotate(-1.2deg); }
+            50% { transform: rotate(1.2deg); }
         }
 
-        /* ===== МАЛЕНЬКАЯ ГИРЛЯНДА НА ЁЛКЕ ===== */
-        .tree-lights {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 3;
+        /* ===== Футер — контрастный на сугробе ===== */
+        .footer {
+            position: relative;
+            z-index: 10;
+            margin-top: 2.2rem;
+            font-size: clamp(0.75rem, 1.4vw, 0.9rem);
+            color: #302b63;
+            opacity: 0.85;
+            font-weight: 500;
         }
 
-        .tree-light {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            animation: treeLightBlink 1.6s ease-in-out infinite;
-            box-shadow: 0 0 8px currentColor;
-        }
-
-        .tree-light.r { color: #ff4d4d; background: #ff4d4d; }
-        .tree-light.y { color: #ffd700; background: #ffd700; }
-        .tree-light.g { color: #4dff4d; background: #4dff4d; }
-        .tree-light.b { color: #4db8ff; background: #4db8ff; }
-
-        /* Позиции огоньков: «обвивают» ярусы */
-        .tree-light:nth-child(1)  { top: 12%; left: 48%; animation-delay: 0s; }
-        .tree-light:nth-child(2)  { top: 18%; left: 58%; animation-delay: 0.2s; }
-        .tree-light:nth-child(3)  { top: 24%; left: 42%; animation-delay: 0.4s; }
-        .tree-light:nth-child(4)  { top: 32%; left: 55%; animation-delay: 0.6s; }
-        .tree-light:nth-child(5)  { top: 38%; left: 38%; animation-delay: 0.8s; }
-        .tree-light:nth-child(6)  { top: 44%; left: 62%; animation-delay: 1.0s; }
-        .tree-light:nth-child(7)  { top: 52%; left: 32%; animation-delay: 1.2s; }
-        .tree-light:nth-child(8)  { top: 58%; left: 68%; animation-delay: 1.4s; }
-        .tree-light:nth-child(9)  { top: 64%; left: 45%; animation-delay: 0.3s; }
-        .tree-light:nth-child(10) { top: 72%; left: 28%; animation-delay: 0.9s; }
-        .tree-light:nth-child(11) { top: 76%; left: 72%; animation-delay: 1.5s; }
-        .tree-light:nth-child(12) { top: 82%; left: 40%; animation-delay: 0.5s; }
-
-        @keyframes treeLightBlink {
-            0%, 100% { opacity: 0.35; transform: scale(0.9); }
-            50% { opacity: 1; transform: scale(1.3); }
-        }
-
-        /* ===== АДАПТИВНОСТЬ ===== */
+        /* ===== Мобильная адаптация ===== */
         @media (max-width: 600px) {
-            .logo-wrapper { top: 85px; }
-            .logo { width: 150px; height: auto; }
-            .container { margin-top: 140px; margin-bottom: 110px; }
-            .bottom-scene { height: 110px; }
+            .tree-wrap {
+                bottom: 2vh;
+                z-index: 2;
+            }
+            .tree {
+                width: 52px;
+                height: 84px;
+                opacity: 0.55; /* приглушаем, чтобы не мешала цифрам */
+            }
+            .container {
+                padding-bottom: 3rem;
+            }
+            .countdown {
+                gap: 0.45rem;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Логотип -->
-    <div class="logo-wrapper">
-        <img src="1.png" alt="Логотип" class="logo">
+    <!-- Гирлянда (генерируется скриптом) -->
+    <div class="garland" id="garland"></div>
+
+    <!-- Сугроб -->
+    <div class="snowdrift"></div>
+
+    <!-- Ёлка (позади контента) -->
+    <div class="tree-wrap" aria-hidden="true">
+        <div class="tree">
+            <div class="tree-star">★</div>
+            <div class="tree-layer l3"></div>
+            <div class="tree-layer l2"></div>
+            <div class="tree-layer l1"></div>
+            <div class="tree-trunk"></div>
+        </div>
     </div>
 
-    <!-- Гирлянда сверху -->
-    <div class="garland">
-        <div class="bulb red"></div>
-        <div class="bulb yellow"></div>
-        <div class="bulb green"></div>
-        <div class="bulb blue"></div>
-        <div class="bulb red"></div>
-        <div class="bulb yellow"></div>
-        <div class="bulb green"></div>
-        <div class="bulb blue"></div>
-        <div class="bulb red"></div>
-        <div class="bulb yellow"></div>
-        <div class="bulb green"></div>
-        <div class="bulb blue"></div>
-        <div class="bulb red"></div>
-        <div class="bulb yellow"></div>
-        <div class="bulb green"></div>
-    </div>
-
+    <!-- Основной контент -->
     <div class="container">
-        <!-- Колпак -->
+        <!-- Логотип: замените на свой текст или <img src="logo.png"> -->
+        <div class="logo">
+            GLORY
+            <strong>Group</strong>
+        </div>
+
+        <!-- CSS-колпак -->
         <div class="hat-wrapper">
             <div class="css-hat">
                 <div class="hat-body"></div>
@@ -482,35 +400,8 @@
         <div class="footer">Сделано с ❤️ для праздничного настроения</div>
     </div>
 
-    <!-- Ёлка, гирлянда на ёлке и сугроб -->
-    <div class="bottom-scene">
-        <div class="snowdrift" id="snowdrift"></div>
-        <div class="tree">
-            <div class="tree-star">★</div>
-            <div class="tree-layer top"></div>
-            <div class="tree-layer middle"></div>
-            <div class="tree-layer bottom"></div>
-            <div class="tree-trunk"></div>
-
-            <!-- Маленькая гирлянда на ёлке -->
-            <div class="tree-lights">
-                <div class="tree-light r"></div>
-                <div class="tree-light y"></div>
-                <div class="tree-light g"></div>
-                <div class="tree-light b"></div>
-                <div class="tree-light r"></div>
-                <div class="tree-light y"></div>
-                <div class="tree-light g"></div>
-                <div class="tree-light b"></div>
-                <div class="tree-light r"></div>
-                <div class="tree-light y"></div>
-                <div class="tree-light g"></div>
-                <div class="tree-light b"></div>
-            </div>
-        </div>
-    </div>
-
     <script>
+        /* ===== Обратный отсчёт ===== */
         function getNextNewYear() {
             const now = new Date();
             const year = now.getFullYear();
@@ -521,40 +412,18 @@
         }
 
         let targetDate = getNextNewYear();
-        const els = {
-            days: document.getElementById('days'),
-            hours: document.getElementById('hours'),
-            minutes: document.getElementById('minutes'),
-            seconds: document.getElementById('seconds'),
-            milliseconds: document.getElementById('milliseconds'),
-            message: document.getElementById('newYearMessage'),
-            snowdrift: document.getElementById('snowdrift')
-        };
-
-        const prev = {};
-
-        function setValue(el, key, val, flip = true) {
-            if (prev[key] !== val) {
-                el.textContent = val;
-                if (flip) {
-                    el.classList.remove('flip');
-                    void el.offsetWidth;
-                    el.classList.add('flip');
-                }
-                prev[key] = val;
-            }
-        }
 
         function updateCountdown() {
             const now = new Date();
             let diff = targetDate - now;
 
+            const msg = document.getElementById('newYearMessage');
             if (diff <= 0) {
-                els.message.classList.add('visible');
+                msg.style.display = 'block';
                 targetDate = getNextNewYear();
                 diff = targetDate - now;
             } else {
-                els.message.classList.remove('visible');
+                msg.style.display = 'none';
             }
 
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -563,17 +432,17 @@
             const seconds = Math.floor((diff / 1000) % 60);
             const milliseconds = Math.floor(diff % 1000);
 
-            setValue(els.days, 'days', String(days).padStart(2, '0'));
-            setValue(els.hours, 'hours', String(hours).padStart(2, '0'));
-            setValue(els.minutes, 'minutes', String(minutes).padStart(2, '0'));
-            setValue(els.seconds, 'seconds', String(seconds).padStart(2, '0'));
-            els.milliseconds.textContent = String(milliseconds).padStart(3, '0');
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            document.getElementById('milliseconds').textContent = String(milliseconds).padStart(3, '0');
         }
 
         updateCountdown();
         setInterval(updateCountdown, 50);
 
-        // Снежинки
+        /* ===== Снежинки ===== */
         function createSnowflakes() {
             const symbols = ['❄', '❅', '❆', '✻', '✼', '❋'];
             const count = 40;
@@ -591,17 +460,27 @@
         }
         createSnowflakes();
 
-        // Накопление снега
-        let snowHeight = 10;
-        const maxSnowHeight = 110;
+        /* ===== Гирлянда ===== */
+        function createGarland() {
+            const garland = document.getElementById('garland');
+            const colors = ['#ff3b3b', '#ffd700', '#3bff6e', '#3bc8ff', '#ff8c3b'];
+            const count = Math.min(22, Math.floor(window.innerWidth / 55));
 
-        setInterval(() => {
-            if (snowHeight < maxSnowHeight) {
-                snowHeight += Math.random() * 3 + 1;
-                if (snowHeight > maxSnowHeight) snowHeight = maxSnowHeight;
-                els.snowdrift.style.height = snowHeight + 'px';
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.classList.add('bulb');
+                const color = colors[i % colors.length];
+                bulb.style.left = (i / (count - 1)) * 100 + '%';
+                bulb.style.background = color;
+                bulb.style.color = color;
+                bulb.style.animationDelay = (Math.random() * 2.5) + 's';
+                /* небольшая «дуга» гирлянды: средние лампочки чуть ниже */
+                const arch = Math.sin((i / (count - 1)) * Math.PI) * 16;
+                bulb.style.top = arch + 'px';
+                garland.appendChild(bulb);
             }
-        }, 5000);
+        }
+        createGarland();
     </script>
 </body>
 </html>
