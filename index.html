@@ -19,6 +19,39 @@
             text-align: center;
         }
 
+        /* ===== ЛОГОТИП ПО ЦЕНТРУ ===== */
+        .logo-wrapper {
+            position: fixed;
+            top: 95px; /* под гирляндой */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            animation: logoFadeIn 1.5s ease forwards;
+        }
+
+        .logo {
+            width: 222px;
+            height: 55px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
+            transition: transform 0.4s ease;
+            animation: logoBreath 4s ease-in-out infinite;
+        }
+
+        .logo:hover {
+            transform: scale(1.06);
+        }
+
+        @keyframes logoFadeIn {
+            from { opacity: 0; transform: translate(-50%, -20px); }
+            to   { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        @keyframes logoBreath {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.03); }
+        }
+
         /* ===== ГИРЛЯНДА ===== */
         .garland {
             position: fixed;
@@ -42,7 +75,6 @@
             box-shadow: 0 0 15px currentColor;
         }
 
-        /* Проводок к лампочке */
         .bulb::before {
             content: '';
             position: absolute;
@@ -54,7 +86,6 @@
             transform: translateX(-50%);
         }
 
-        /* Случайные задержки мерцания */
         .bulb:nth-child(1)  { animation-delay: 0s;    margin-top: 10px; }
         .bulb:nth-child(2)  { animation-delay: 0.3s;  margin-top: 45px; }
         .bulb:nth-child(3)  { animation-delay: 0.6s;  margin-top: 15px; }
@@ -100,22 +131,22 @@
             position: relative;
             z-index: 1;
             padding: 2rem;
-            margin-top: 40px;
+            margin-top: 160px; /* место под логотип и гирлянду */
         }
 
         /* ===== CSS-КОЛПАК ===== */
         .hat-wrapper {
             display: flex;
             justify-content: center;
-            margin-bottom: -1rem;
+            margin-bottom: 0.6rem; /* больше не заходит на текст */
             position: relative;
             z-index: 2;
         }
 
         .css-hat {
             position: relative;
-            width: clamp(90px, 18vw, 150px);
-            height: clamp(70px, 14vw, 115px);
+            width: clamp(80px, 15vw, 130px);
+            height: clamp(62px, 12vw, 100px);
             animation: hatSway 3s ease-in-out infinite;
             transform-origin: center bottom;
         }
@@ -198,7 +229,7 @@
         }
         .time-box:hover { transform: translateY(-4px); }
 
-        /* ===== FLIP-АНИМАЦИЯ ЦИФР ===== */
+        /* ===== FLIP-АНИМАЦИЯ ===== */
         .number {
             font-size: clamp(2rem, 6vw, 3.5rem);
             font-weight: 700;
@@ -210,7 +241,6 @@
             transform-style: preserve-3d;
         }
 
-        /* Анимация переворота */
         .number.flip {
             animation: flip 0.35s ease-in-out;
         }
@@ -256,10 +286,29 @@
             font-size: 0.9rem;
             opacity: 0.5;
         }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 600px) {
+            .logo-wrapper {
+                top: 85px;
+            }
+            .logo {
+                width: 150px;
+                height: auto;
+            }
+            .container {
+                margin-top: 140px;
+            }
+        }
     </style>
 </head>
 <body>
-    <!-- Большая хаотичная гирлянда -->
+    <!-- Логотип по центру -->
+    <div class="logo-wrapper">
+        <img src="1.png" alt="Логотип" class="logo">
+    </div>
+
+    <!-- Гирлянда -->
     <div class="garland">
         <div class="bulb red"></div>
         <div class="bulb yellow"></div>
@@ -345,7 +394,7 @@
                 el.textContent = val;
                 if (flip) {
                     el.classList.remove('flip');
-                    void el.offsetWidth; // reflow
+                    void el.offsetWidth;
                     el.classList.add('flip');
                 }
                 prev[key] = val;
@@ -374,7 +423,6 @@
             setValue(els.hours, 'hours', String(hours).padStart(2, '0'));
             setValue(els.minutes, 'minutes', String(minutes).padStart(2, '0'));
             setValue(els.seconds, 'seconds', String(seconds).padStart(2, '0'));
-            // Миллисекунды — без flip, чтобы не мелькало
             els.milliseconds.textContent = String(milliseconds).padStart(3, '0');
         }
 
